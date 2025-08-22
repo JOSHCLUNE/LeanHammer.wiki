@@ -122,7 +122,7 @@ There are two global paths that are used throughout the following guides:
 - Push the changes.
 - SSH into the server hosting [leanpremise.net](http://leanpremise.net/). Run the following:
 
-```
+```sh
 cd /opt/dlami/nvme/lean-premise-server  # or path to lean-premise-server
 git pull
 docker compose down
