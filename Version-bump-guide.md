@@ -131,5 +131,5 @@ docker compose up
 
 - Watch the logs and make sure the model is running. Go to [http://leanpremise.net/max-new-premises](http://leanpremise.net/max-new-premises) to see if you can access the server (it should say a number like `2048`).
 - Go to the test file PremiseSelectionTest.lean in premise-selection to ensure the server is working. You can also do this by running `lake test`.
-- Optional: Bump premise-selection to the newest Lean version by updating its lean-toolchain and running lake build, ensuring everything compiles (fix any errors resulting from the bump)
+- Bump [premise-selection](https://github.com/hanwenzhu/premise-selection) to the newest Lean version by updating its lean-toolchain and running lake build, ensuring everything compiles (fix any errors resulting from the bump). Tag the new commit (e.g. `v4.21.0`).
   - (This can be done asynchronously with data/model updates. In practice, this can be done per LeanHammer tag.)
