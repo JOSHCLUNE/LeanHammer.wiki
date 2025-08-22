@@ -110,7 +110,7 @@ There are two global paths that are used throughout the following guides:
 - In [LeanHammer-training](https://github.com/hanwenzhu/LeanHammer-training), run `scripts/upload.py` to upload everything to Hugging Face.
   - In the script, ensure `data_dir` is set to data directory and `model_path` is set to model path.
   - This uploads the premises data and precomputed embeddings to a branch corresponding to the Lean version (e.g. `v4.21.0`) in https://huggingface.co/datasets/l3lab/lean-premises.
-  - This uploads the model to a branch corresponding to the Lean version (e.g. `v4.21.0`) in https://huggingface.co/hanwenzhu/all-distilroberta-v1-lr2e-4-bs256-nneg3-ml-ne2.
+  - This uploads the model to a branch corresponding to the Lean version (e.g. `v4.21.0`) in https://huggingface.co/l3lab/all-distilroberta-v1-lr2e-4-bs256-nneg3-ml-ne2.
     - (If you are only running data extraction and not model training, then the model will just be re-uploaded; this is harmless)
   - You may change these URLs in `scripts/upload.py`, and make sure to also change them in the `.env` file in lean-premise-server below.
   - TODO: update train.py to automatically run upload.py.
@@ -118,7 +118,7 @@ There are two global paths that are used throughout the following guides:
 - Edit `DATA_REVISION` in `.env` to the Lean version used when extracting data.
   - (The server will pull the data from https://huggingface.co/datasets/l3lab/lean-premises/tree/DATA_REVISION.)
 - If the model is retrained, edit `MODEL_REVISION` in `.env` to the Lean version of the training data used to train the model.
-  - (The server will pull the model from https://huggingface.co/hanwenzhu/all-distilroberta-v1-lr2e-4-bs256-nneg3-ml-ne2/tree/MODEL_REVISION.)
+  - (The server will pull the model from https://huggingface.co/l3lab/all-distilroberta-v1-lr2e-4-bs256-nneg3-ml-ne2/tree/MODEL_REVISION.)
 - Push the changes.
 - SSH into the server hosting [leanpremise.net](http://leanpremise.net/). Go to /opt/dlami/nvme/lean-premise-server and pull the newest lean-premise-server code. Then run `docker compose down`, and then `docker compose up`.
 - Watch the logs and make sure the model is running. Go to [leanpremise.net/max-new-premises](http://leanpremise.net/max-new-premises) to see if you can access the server (it should say a number like `2048`).
