@@ -120,7 +120,15 @@ There are two global paths that are used throughout the following guides:
 - If the model is retrained, edit `MODEL_REVISION` in `.env` to the Lean version of the training data used to train the model.
   - (The server will pull the model from https://huggingface.co/l3lab/all-distilroberta-v1-lr2e-4-bs256-nneg3-ml-ne2/tree/MODEL_REVISION.)
 - Push the changes.
-- SSH into the server hosting [leanpremise.net](http://leanpremise.net/). Go to /opt/dlami/nvme/lean-premise-server and pull the newest lean-premise-server code. Then run `docker compose down`, and then `docker compose up`.
+- SSH into the server hosting [leanpremise.net](http://leanpremise.net/). Run the following:
+
+```
+cd /opt/dlami/nvme/lean-premise-server  # or path to lean-premise-server
+git pull
+docker compose down
+docker compose up
+```
+
 - Watch the logs and make sure the model is running. Go to [leanpremise.net/max-new-premises](http://leanpremise.net/max-new-premises) to see if you can access the server (it should say a number like `2048`).
 - Go to the test file PremiseSelectionTest.lean in premise-selection to ensure the server is working. You can also do this by running `lake test`.
 - Optional: Bump premise-selection to the newest Lean version by updating its lean-toolchain and running lake build, ensuring everything compiles (fix any errors resulting from the bump)
