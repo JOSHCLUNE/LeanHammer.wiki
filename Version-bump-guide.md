@@ -82,7 +82,7 @@ There are two global paths that are used throughout the following guides:
   python scripts/extract_repos.py --config configs/config_mathlib_full.json --cwd "`pwd`"
   ```
   - This command does nothing except updating `lakefile.lean`, `lake-manifest.json`, and `lean-toolchain` in ntp-toolkit. It is expected to throw an error; it doesn’t matter.
-- Ensure that `lake build` works. If it doesn’t, fix the relevant errors (in TrainingData/ or scripts/) that result from the version bump.
+- Ensure that `lake update && lake build` works. If it doesn’t, fix the relevant errors (in TrainingData/ or scripts/) that result from the version bump.
 - Push the changes.
 - In a compute cluster (perhaps your own laptop is also fine), on a clone of ntp-toolkit, checkout the hammer branch, pull the changes.
   - (NB(Thomas): I have ntp-toolkit on babel at `/home/thomaszh/ntp-toolkit-hammer`. In there there is also a script [`check_integrity.py`](https://gist.github.com/hanwenzhu/606a67c691e73350f4e04d052a800493) to check the extracted data; the TrainingDataWithPremises can tolerate some malformed data but the extracted Imports and Declarations need to be accurate.)
