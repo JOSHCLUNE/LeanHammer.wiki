@@ -87,7 +87,7 @@ There are two global paths that are used throughout the following guides:
 - In a compute cluster (perhaps your own laptop is also fine), on a clone of ntp-toolkit, checkout the hammer branch, pull the changes.
   - (NB(Thomas): I have ntp-toolkit on babel at `/home/thomaszh/ntp-toolkit-hammer`. In there there is also a script [`check_integrity.py`](https://gist.github.com/hanwenzhu/606a67c691e73350f4e04d052a800493) to check the extracted data; the TrainingDataWithPremises can tolerate some malformed data but the extracted Imports and Declarations need to be accurate.)
 - Run `extract.sh` to extract all Mathlib & upstream premises
-  - The data directory is set to `$OUTPUT_DIR/mathlib` in `ntp-toolkit/extract.sh`. You may change `OUTPUT_DIR` to extract to a different location.
+  - The data directory is set to `$OUTPUT_DIR` in `ntp-toolkit/extract.sh`. You may change `OUTPUT_DIR` to extract to a different location.
   - For SLURM (e.g. on Babel), `sbatch extract.sh` takes a night to complete
   - There will be a `revision` file in data directory storing the Lean version, and this file is read by the following scripts.
 - Follow the guide below to upload everything to Hugging Face and [leanpremise.net](http://leanpremise.net/).
