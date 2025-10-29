@@ -126,7 +126,7 @@ There are two global paths that are used throughout the following guides:
 cd /opt/dlami/nvme/lean-premise-server  # or path to lean-premise-server
 git pull
 docker compose down
-docker compose up
+docker compose -f docker-compose.yaml -f docker-compose.gpu.yaml up
 ```
 
 - Watch the logs and make sure the model is running. Go to [http://leanpremise.net/max-new-premises](http://leanpremise.net/max-new-premises) to see if you can access the server (it should say a number like `2048`).
